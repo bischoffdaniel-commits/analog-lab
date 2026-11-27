@@ -70,6 +70,54 @@ main,.catalog-panel,footer{scroll-margin-top:calc(72px + var(--safe-top))}
  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .catalog-card img{aspect-ratio:4/5}
 }
+
+/* ANALOG LAB — visual refresh */
+:root{--bg:#090b0d;--panel:#14181b;--line:#293137;--muted:#98a3a8;--gold:#d9b982;--ink:#f2f0eb;--surface:#1c2225}
+body{background:radial-gradient(ellipse at 50% -18%,#29302f 0,#111618 34%,#090b0d 72%);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;letter-spacing:.01em}
+header{background:rgba(11,14,16,.82);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid #ffffff12;padding-left:max(18px,calc((100vw - 1100px)/2));padding-right:max(18px,calc((100vw - 1100px)/2))}
+.brand{font-size:19px;letter-spacing:4px}.micro{font-size:9px;letter-spacing:2.3px;color:#a6aaa4}
+.panel{background:linear-gradient(145deg,rgba(28,34,37,.96),rgba(17,21,23,.98));border:1px solid #ffffff13;border-radius:18px;box-shadow:0 18px 50px #0003}
+.stage{background:radial-gradient(ellipse at 50% 45%,#333b3d 0,#1a2022 54%,#101416 100%);border:1px solid #ffffff0d;border-radius:13px}
+.section{font-size:9px;letter-spacing:2px;color:#c5b18b}
+button,.filebtn{border:1px solid #ffffff17;border-radius:11px;background:linear-gradient(180deg,#2a3235,#202629);transition:transform .18s ease,border-color .18s ease,background .18s ease;box-shadow:0 3px 12px #0002}
+button:hover,.filebtn:hover{border-color:#cdb17c88}
+button:active,.filebtn:active{transform:scale(.975)}
+.primary,.filebtn{background:linear-gradient(135deg,#e6c995,#c6a46d);color:#191713;border-color:#e6c995;font-weight:800;box-shadow:0 5px 18px #c7a66b25}
+select,.catalog-tools input,.catalog-albums input,.catalog-dialog input,.catalog-dialog select{background:#111719;border:1px solid #ffffff1b;border-radius:11px;color:var(--ink)}
+.presets{gap:9px}
+.preset{background:linear-gradient(145deg,#242c2f,#1a2022);border:1px solid #ffffff12;border-radius:12px;padding:10px}
+.preset strong{font-size:12px;letter-spacing:.01em}
+.swatch{height:30px;border-radius:7px;box-shadow:inset 0 0 0 1px #ffffff18}
+.control{margin:15px 0}
+.control label{font-size:12px;color:#d8dcda}
+.control output{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700}
+input[type=range]{accent-color:var(--gold)}
+.catalog-panel{background:linear-gradient(145deg,rgba(27,33,36,.98),rgba(16,20,22,.98));border:1px solid #ffffff13;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0003}
+.catalog-title{font-size:22px;letter-spacing:-.5px}
+.catalog-card{background:#171d20;border:1px solid #ffffff13;border-radius:13px;overflow:hidden;transition:transform .2s,border-color .2s}
+.catalog-card:hover{transform:translateY(-2px);border-color:#d9b98266}
+.catalog-card img{background:#0c1011}
+.catalog-card .meta{padding:10px}
+.catalog-card .meta strong{font-size:13px}
+.catalog-card button{background:#252d30;border-radius:9px}
+.catalog-card button[data-open]{background:linear-gradient(135deg,#e6c995,#c6a46d);color:#191713;border-color:#e6c995}
+.catalog-dialog{background:linear-gradient(145deg,#202729,#121719);border:1px solid #ffffff20;border-radius:20px;box-shadow:0 25px 90px #000a}
+.bottom-nav{background:rgba(10,13,15,.88);border-top:1px solid #ffffff16;box-shadow:0 -10px 35px #0004}
+.bottom-nav button[aria-current="page"]{background:linear-gradient(135deg,#3a3428,#28251f);color:#e4c995}
+.empty b{font-size:15px;letter-spacing:.01em}.empty p{color:#aeb7b8}
+.note{background:#28251e;border:1px solid #77654455;color:#d5c29a;border-radius:10px}
+@media(max-width:720px){
+ header{padding-left:14px;padding-right:14px}
+ main{gap:10px}
+ main>.panel:first-child{border-radius:16px}
+ .stage{border-radius:12px}
+ .catalog-panel{padding:13px}
+ .catalog-grid{gap:10px}
+ .catalog-card{border-radius:12px}
+ .preset{min-height:70px}
+ .bottom-nav{padding-top:9px}
+}
+
 </style></head><body><header><div><div class="brand">ANALOG <b>LAB</b></div><div class="micro">DIGITAL DARKROOM · PRIVATE EDITION</div></div><div class="row" style="margin:0"><button id="reset">Reset</button><button class="primary" id="export">Export</button></div></header><main><section class="panel"><div class="section">LIVE PREVIEW · FOTO BLEIBT SICHTBAR</div><div class="stage"><div class="empty" id="empty"><div style="font-size:38px">◎</div><b>Dein nächstes Negativ</b><p>Wähle ein Foto aus deiner Mediathek oder Dateien.</p><label class="filebtn" for="photo">＋ Fotos auswählen</label></div><div id="compareWrap" hidden><canvas id="canvas"></canvas><canvas id="originalCanvas"></canvas><div id="compareDivider"></div></div></div><input id="photo" type="file" accept="image/*" multiple hidden><div class="compare-control" id="compareControl" hidden><label for="compareSlider"><span>VORHER</span><span>NACHHER</span></label><input id="compareSlider" type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher Vergleich"></div><div class="row"><label class="filebtn" for="photo">＋ Fotos hinzufügen</label><span class="muted" id="status">Noch kein Foto geladen</span></div><div class="thumbs" id="thumbs"></div><div class="note">Deine Fotos werden direkt auf deinem Gerät verarbeitet. Die App lädt keine Bilder zu GitHub oder einem Server hoch. iOS erlaubt nur den Zugriff auf Fotos, die du auswählst.</div></section><aside class="panel"><div class="section">FILM LOOKS</div><label class="muted" for="filmCategory">KOLLEKTION</label><select id="filmCategory" style="width:100%;margin:7px 0 10px;padding:10px;background:#252a2d;color:#edf0f1;border:1px solid var(--line);border-radius:8px"><option value="Alle">Alle Filme</option><option value="Kodak">Kodak-inspiriert</option><option value="Fujifilm">Fujifilm-inspiriert</option><option value="Ilford">Schwarzweiß</option><option value="Cinema">Cinema</option><option value="Vintage">Vintage & Spezial</option></select><div class="muted" id="filmCount" style="margin-bottom:7px">24 Looks · kreative Film-Interpretationen</div><div class="presets" id="presets"></div><div class="control"><label><span>Look-Intensität</span><output id="intensityValue">100%</output></label><input id="intensity" type="range" min="0" max="100" value="100"></div><div class="section" style="margin-top:20px">ENTWICKLUNG · LIVE ANPASSUNG</div><div id="controls"></div></aside></main><section class="panel catalog-panel"><div class="catalog-head"><div><div class="section">DEINE BIBLIOTHEK</div><div class="catalog-title">Fotokatalog <span id="catalogCount">0 Fotos</span></div></div><button id="saveToCatalog" class="primary">＋ Im Katalog speichern</button></div><div class="catalog-tools"><input id="catalogSearch" placeholder="Fotos suchen …"><select id="albumFilter" aria-label="Katalog auswählen"><option value="">Alle Fotos</option></select><select id="catalogSort" aria-label="Sortierung"><option value="newest">Neueste zuerst</option><option value="oldest">Älteste zuerst</option><option value="rating">Beste Bewertung</option></select><button id="createAlbum" type="button">＋ Neuer Katalog</button></div><p class="muted" id="catalogHint">Wähle einen Katalog oder zeige alle Fotos. Beim Speichern kannst du den Zielkatalog direkt auswählen.</p><div id="catalogGrid" class="catalog-grid"><div class="muted">Noch keine Fotos gespeichert. Lade ein Foto und tippe auf „Im Katalog speichern“.</div></div></section>
 <div id="catalogEditor" class="catalog-modal" hidden><div class="catalog-dialog"><div class="catalog-head"><b>Foto katalogisieren</b><button id="closeCatalogEditor">Schließen</button></div><label>Titel<input id="itemTitle" placeholder="z. B. Abendlicht am See"></label><label>Album<select id="itemAlbum"><option value="">Ohne Album</option></select></label><label>Bewertung<select id="itemRating"><option value="0">Keine Bewertung</option><option value="1">★</option><option value="2">★★</option><option value="3">★★★</option><option value="4">★★★★</option><option value="5">★★★★★</option></select></label><label>Schlagworte<input id="itemTags" placeholder="Porträt, Reise, Sonnenuntergang"></label><label>Aufnahmedatum<input id="itemDate" type="datetime-local"></label><div id="itemCamera" class="muted">Kameradaten werden aus EXIF übernommen, sofern vorhanden.</div><div class="row"><button id="confirmCatalog" class="primary">Speichern</button></div></div></div><footer>ANALOG LAB · Mobile Darkroom · Filmlooks sind kreative Annäherungen, keine kalibrierten Filmprofile.</footer>
 <nav class="bottom-nav" aria-label="Hauptnavigation"><button type="button" data-jump="editor" aria-current="page"><span class="nav-icon">◉</span><span>Entwickeln</span></button><button type="button" data-jump="catalog"><span class="nav-icon">▦</span><span>Fotokatalog</span></button></nav><script>
