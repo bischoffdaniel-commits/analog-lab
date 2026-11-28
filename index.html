@@ -409,7 +409,8 @@ document.querySelectorAll('.bottom-nav [data-jump]').forEach(button=>button.addE
    const target=document.querySelector('.develop-tools');
    deck.scrollTo({top:target.offsetTop-deck.offsetTop,behavior:'smooth'});
   }else{
-   deck.scrollTo({top:0,behavior:'smooth'});
+   const target=document.querySelector('#developControls');
+   deck.scrollTo({top:target.offsetTop-deck.offsetTop,behavior:'smooth'});
   }
  }
 }));
