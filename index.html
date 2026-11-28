@@ -406,8 +406,12 @@ document.querySelectorAll('.bottom-nav [data-jump]').forEach(button=>button.addE
  }else{
   const deck=document.querySelector('.control-deck');
   if(view==='films'){
-   const target=document.querySelector('.develop-tools');
-   deck.scrollTo({top:target.offsetTop-deck.offsetTop,behavior:'smooth'});
+   requestAnimationFrame(()=>{
+    const target=document.querySelector('#presets');
+    if(!target)return;
+    const top=deck.scrollTop+target.getBoundingClientRect().top-deck.getBoundingClientRect().top-105;
+    deck.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+   });
   }else{
    requestAnimationFrame(()=>{
     const target=document.querySelector('#controls .control');
