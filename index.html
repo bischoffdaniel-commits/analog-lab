@@ -383,4 +383,8 @@ async function refreshMyPresets(){const list=await readAll('presets');list.sort(
 $('savePreset').onclick=async()=>{const name=prompt('Name für deinen Look:');if(!name||!name.trim())return;const preset={id:crypto.randomUUID(),name:name.trim(),film:activeFilm||'Eigene Entwicklung',values:{...values},intensity:filmIntensity,savedAt:Date.now()};await dbAction('presets','readwrite',st=>st.put(preset));await refreshMyPresets();$('status').textContent='Look „'+preset.name+'“ lokal gespeichert'};
 $('myPresetList').onclick=async e=>{const apply=e.target.closest('[data-apply-preset]'),del=e.target.closest('[data-delete-preset]');if(apply){const all=await readAll('presets'),p=all.find(x=>x.id===apply.dataset.applyPreset);if(!p)return;activeFilm=null;filmIntensity=p.intensity??100;values={...neutral,...p.values};$('intensity').value=filmIntensity;$('intensityValue').textContent=filmIntensity+'%';defs.forEach(([n,id,min,max,val,step,suf])=>{$('r'+id).value=values[id];$('o'+id).textContent=Number(values[id].toFixed(2))+suf});render();$('status').textContent='Eigener Look aktiv: '+p.name;return}if(del){if(!confirm('Diesen eigenen Look löschen?'))return;await dbAction('presets','readwrite',st=>st.delete(del.dataset.deletePreset));await refreshMyPresets()}};
 refreshMyPresets().catch(e=>console.error('Preset init',e));
-\n// Keep the live image preview outside all scrolling/clipping containers on iOS.\nconst fixedPreview=document.querySelector("main > .panel:first-child > .stage");if(fixedPreview)document.body.appendChild(fixedPreview);\n</script></body></html>
+
+ // Keep the live image preview outside all scrolling/clipping containers on iOS.
+ const fixedPreview=document.querySelector("main > .panel:first-child > .stage");
+ if(fixedPreview)document.body.appendChild(fixedPreview);
+const fixedPreview=document.querySelector("main > .panel:first-child > .stage");if(fixedPreview)document.body.appendChild(fixedPreview);\n</script></body></html>
