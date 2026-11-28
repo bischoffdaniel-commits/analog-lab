@@ -409,8 +409,12 @@ document.querySelectorAll('.bottom-nav [data-jump]').forEach(button=>button.addE
    const target=document.querySelector('.develop-tools');
    deck.scrollTo({top:target.offsetTop-deck.offsetTop,behavior:'smooth'});
   }else{
-   const target=document.querySelector('#developControls');
-   deck.scrollTo({top:target.offsetTop-deck.offsetTop,behavior:'smooth'});
+   requestAnimationFrame(()=>{
+    const target=document.querySelector('#controls .control');
+    if(!target)return;
+    const top=deck.scrollTop+target.getBoundingClientRect().top-deck.getBoundingClientRect().top-10;
+    deck.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+   });
   }
  }
 }));
